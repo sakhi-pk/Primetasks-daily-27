@@ -12,10 +12,13 @@ Built for a daily outreach routine: add the DM, call and meeting blocks you need
 
 ## Features
 
+- **Top 3 for today:** pick three must-win tasks; a fourth is blocked on purpose
+- **Outreach scorecard:** tap-to-count DMs, replies, calls and second meetings against daily targets, with a DM streak and a 7-day chart
+- **Focus timer:** 50/10 by default (editable), started from any task, with focus minutes logged per task and per day
+- **Morning and evening prompts:** a notification to pick your Top 3, and a 2-minute review that sets tomorrow's Top 3
 - Add tasks with an optional reminder date and time
-- Repeat reminders: daily, weekdays or weekly
-- Ticking off a repeating task rolls it to the next occurrence
-- Notifications when a task is due
+- Repeat reminders: daily, weekdays or weekly (ticking one off rolls it to the next occurrence)
+- Export and import a JSON backup
 - Works offline after the first load
 - Installs to the home screen, full screen, no browser bar
 - Open / Done / All views and an open-task counter
@@ -34,6 +37,14 @@ Host the folder (see below) and open the link in Chrome on Android.
 5. Open the installed app and tap **Enable alerts**, then allow notifications.
 
 Service workers need HTTPS, so opening the files straight from your phone storage will not work. GitHub Pages, Netlify and Cloudflare Pages all provide HTTPS for free.
+
+## Updating the app
+
+1. Replace the changed files in your GitHub repo (upload and commit).
+2. Wait about a minute for GitHub Pages to redeploy.
+3. Open the app on your phone. It fetches the new files when online and keeps working offline otherwise.
+
+Your tasks, scores and reviews are stored on the phone, so updates do not erase them. Keep the same repo name and link, because a different link is a different app with empty storage. Use **Review → Export backup** before big changes.
 
 ## Usage
 
