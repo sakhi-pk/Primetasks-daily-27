@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>SAK Tasks</title>
+<title>SAK Productivity Command OS™ — V3</title>
 <style>
   :root{
     --bg:#0b1d3a; --card:#12294f; --card2:#183463; --text:#eef4ff; --muted:#8ea6cc;
@@ -93,7 +93,8 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>SAK <span>Tasks</span></h1>
+      <h1>SAK <span>Productivity OS</span></h1>
+      <div class="sub">V3 · Build once. Automate intelligently. Reuse continuously.</div>
       <div class="sub" id="today"></div>
     </div>
     <button class="btn small" id="notifBtn" type="button">Enable alerts</button>
@@ -106,6 +107,13 @@
   <div class="banner" id="notifHelp"></div>
 
   <!-- TODAY -->
+  <section class="card" id="osPlan">
+    <h2 style="margin-top:0">SAK 8-hour operating day</h2>
+    <div class="sub">480 focused work minutes · breaks and personal time sit outside this target.</div>
+    <div id="eightHourProgress" class="cnt" style="margin-top:10px"><b>0 / 480 min</b><span>0%</span></div>
+    <div class="bar"><i id="eightHourBar" style="width:0%"></i></div>
+    <div id="divisionFocus" class="sub" style="margin-top:10px"></div>
+  </section>
   <section id="v-today">
     <h2>Top 3 for today</h2>
     <ul id="topList"></ul>
@@ -138,7 +146,15 @@
   <section id="v-tasks" hidden>
     <h2>Add task</h2>
     <form id="addForm" class="card stack" autocomplete="off">
-      <input type="text" id="title" placeholder="Add a task (e.g. Follow up with 5 leads)" required maxlength="200">
+      <input type="text" id="title" placeholder="Add a task (e.g. Build TZS client proposal)" required maxlength="200">
+      <div class="grid2">
+        <div><label for="division">Operating division</label><select id="division"><option value="ai-research">AI Research & Knowledge</option><option value="linkedin">LinkedIn Growth & Branding</option><option value="teaching">Teaching & Education</option><option value="business">Techno Zone Business</option><option value="development">Software & Digital Products</option><option value="admin">Personal Administration</option></select></div>
+        <div><label for="system">Primary tool system</label><select id="system"><option value="ai">AI Tools OS</option><option value="browser">Browser OS</option><option value="pc">Windows PC OS</option><option value="mobile">Mobile App OS</option></select></div>
+      </div>
+      <div class="grid2">
+        <div><label for="estimate">Planned focus (minutes)</label><input type="number" id="estimate" min="5" max="480" step="5" value="50"></div>
+        <div><label for="priority">Priority</label><select id="priority"><option value="high">Must win</option><option value="medium" selected>Important</option><option value="low">Optional</option></select></div>
+      </div>
       <div class="row">
         <input type="datetime-local" id="due" aria-label="Reminder date and time">
         <select id="repeat" aria-label="Repeat">
@@ -161,7 +177,7 @@
 
   <!-- SCORE -->
   <section id="v-score" hidden>
-    <h2>Daily scorecard</h2>
+    <h2>Daily scorecard · 8-hour OS</h2>
     <div class="card streak" id="streak"></div>
     <div id="counters"></div>
     <h2>Last 7 days (DMs vs target)</h2>
@@ -218,6 +234,7 @@
       <input type="file" id="importFile" accept="application/json,.json" hidden>
     </div>
     <div class="ver" id="ver"></div>
+    <div class="sub" style="text-align:center;margin:8px 0">SAK Hashmi · Building AI-Ready Professionals One Skill at a Time.</div>
   </section>
 </div>
 
