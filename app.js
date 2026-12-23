@@ -1,10 +1,20 @@
-/* SAK Tasks v2 — daily execution system: Top 3, scorecard, focus timer, daily prompts */
+/* SAK Productivity Command OS V3 — 8-hour execution system */
 (() => {
   'use strict';
 
-  const VERSION = '2.0';
-  const LS_KEY = 'sak-state-v2';
-  const OLD_KEY = 'sak-tasks-v1';
+  const VERSION = '3.0';
+  const LS_KEY = 'sak-state-v3';
+  const OLD_KEY = 'sak-state-v2';
+  const LEGACY_KEY = 'sak-tasks-v1';
+  const DIVISIONS = [
+    {k:'ai-research',label:'AI Research & Knowledge'},
+    {k:'linkedin',label:'LinkedIn Growth & Branding'},
+    {k:'teaching',label:'Teaching & Education'},
+    {k:'business',label:'Techno Zone Business'},
+    {k:'development',label:'Software & Digital Products'},
+    {k:'admin',label:'Personal Administration'}
+  ];
+  const SYSTEMS = {browser:'Browser OS',ai:'AI Tools OS',pc:'Windows PC OS',mobile:'Mobile App OS'};
   const DB_NAME = 'sak-tasks-db';
   const $ = (id) => document.getElementById(id);
   const pad = (n) => String(n).padStart(2, '0');
@@ -28,6 +38,8 @@
     fired: {},
     timer: null,
     focusLog: {},
+    divisionFocusLog: {},
+    dailyTargetMin: 480,
   });
 
   let S = load();
@@ -40,14 +52,14 @@
   function load() {
     const s = DEFAULTS();
     try {
-      const raw = localStorage.getItem(LS_KEY);
+      const raw = localStorage.getItem(LS_KEY) || localStorage.getItem(OLD_KEY);
       if (raw) {
         const p = JSON.parse(raw);
         Object.assign(s, p);
         s.targets = Object.assign(DEFAULTS().targets, p.targets);
         s.settings = Object.assign(DEFAULTS().settings, p.settings);
       } else {
-        const old = JSON.parse(localStorage.getItem(OLD_KEY) || 'null');
+        const old = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null');
         if (Array.isArray(old)) s.tasks = old; // migrate v1 tasks
       }
     } catch {}
@@ -124,12 +136,14 @@
   const todayScore = () => Object.assign({ dms: 0, replies: 0, calls: 0, meetings: 0 }, S.scores[dayKey()]);
 
   /* ---------- tasks ---------- */
-  function addTask(title, dueStr, repeat, top) {
+  function addTask(title, dueStr, repeat, top, meta = {}) {
     const due = dueStr ? new Date(dueStr).getTime() : null;
     const t = {
       id: uid(), title: title.trim(), done: false, created: Date.now(),
       due: due && !isNaN(due) ? due : null, repeat: due ? repeat : 'none',
       notified: false, top: top || null, focusMin: 0,
+      division: meta.division || 'admin', system: meta.system || 'mobile',
+      estimateMin: Number(meta.estimateMin) || 50, priority: meta.priority || 'medium',
     };
     S.tasks.push(t);
     save();
@@ -186,7 +200,12 @@
     const k = dayKey();
     S.focusLog[k] = (S.focusLog[k] || 0) + mins;
     const task = S.tasks.find((x) => x.id === taskId);
-    if (task) task.focusMin = (task.focusMin || 0) + mins;
+    if (task) {
+      task.focusMin = (task.focusMin || 0) + mins;
+      const division = task.division || 'admin';
+      S.divisionFocusLog[k] = S.divisionFocusLog[k] || {};
+      S.divisionFocusLog[k][division] = (S.divisionFocusLog[k][division] || 0) + mins;
+    }
   }
   function finishTimer() {
     const t = S.timer;
@@ -331,6 +350,8 @@
     const bits = [];
     if (t.due) bits.push('⏰ ' + fmtDue(t.due) + (t.repeat && t.repeat !== 'none' ? ' · ' + t.repeat : ''));
     if (t.focusMin) bits.push('🎧 ' + t.focusMin + ' min');
+    const div = DIVISIONS.find((x) => x.k === (t.division || 'admin'));
+    bits.push((div ? div.label : 'Personal Administration') + ' · ' + (SYSTEMS[t.system] || 'Mobile App OS') + ' · ' + (t.estimateMin || 50) + 'm planned · ' + (t.priority || 'medium') + ' priority');
     if (bits.length) {
       const meta = document.createElement('div');
       meta.className = 'meta' + (!t.done && t.due && t.due < Date.now() ? ' late' : '');
@@ -394,6 +415,12 @@
     const mins = S.focusLog[dayKey()] || 0;
     $('focusToday').textContent = mins ? 'Focused today: ' + mins + ' min' : 'No focus time logged yet today';
 
+    const focused = S.focusLog[dayKey()] || 0;
+    const pct8 = Math.min(100, Math.round(focused / (S.dailyTargetMin || 480) * 100));
+    $('eightHourProgress').innerHTML = '<b>' + focused + ' / ' + (S.dailyTargetMin || 480) + ' min</b><span>' + pct8 + '%</span>';
+    $('eightHourBar').style.width = pct8 + '%';
+    const byDiv = S.divisionFocusLog[dayKey()] || {};
+    $('divisionFocus').textContent = DIVISIONS.map((d) => d.label + ': ' + (byDiv[d.k] || 0) + 'm').join('  ·  ');
     const sc = todayScore();
     $('todayScore').innerHTML = KINDS.map((x) => {
       const pct = Math.min(100, Math.round((sc[x.k] / S.targets[x.k]) * 100));
@@ -511,8 +538,12 @@
     $('addForm').addEventListener('submit', (e) => {
       e.preventDefault();
       if (!$('title').value.trim()) return;
-      addTask($('title').value, $('due').value, $('repeat').value);
+      addTask($('title').value, $('due').value, $('repeat').value, null, {
+        division: $('division').value, system: $('system').value,
+        estimateMin: $('estimate').value, priority: $('priority').value
+      });
       $('title').value = ''; $('due').value = ''; $('repeat').value = 'none';
+      $('estimate').value = 50; $('priority').value = 'medium';
       renderTasks(); $('title').focus();
     });
     $('topForm').addEventListener('submit', (e) => {
@@ -609,7 +640,7 @@
     updateNotifUI();
     const h = (location.hash || '').replace('#', '');
     view = ['today', 'tasks', 'score', 'review'].includes(h) ? h : 'today';
-    save(); // writes migrated v1 data into v2 storage
+    save(); // migrates existing v2/v1 tasks and preserves device data in v3
     syncFromSW().then(() => { checkDue(); setView(view); });
 
     if ('serviceWorker' in navigator) {
