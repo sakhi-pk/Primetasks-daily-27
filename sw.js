@@ -1,5 +1,5 @@
 /* SAK Tasks v2 service worker: offline cache, updates, notifications, background checks */
-const CACHE = 'sak-tasks-v2';
+const CACHE = 'sak-productivity-os-v3';
 const ASSETS = ['./', './index.html', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const DB_NAME = 'sak-tasks-db';
 
