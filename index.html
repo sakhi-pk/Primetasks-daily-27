@@ -86,7 +86,13 @@
   .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 130px);background:#000c;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;display:none;z-index:9;max-width:90%;text-align:center}
   .toast.show{display:block}
   [hidden]{display:none !important}
+  .schedule{display:grid;gap:7px;margin-top:12px}
+  .schedule>div{display:grid;grid-template-columns:105px 1fr auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;font-size:12px}
+  .schedule b{color:var(--accent);font-variant-numeric:tabular-nums}
+  .schedule span{color:var(--text)}
+  .schedule em{font-style:normal;color:var(--muted);white-space:nowrap;font-size:11px}
   .ver{color:var(--muted);font-size:12px;text-align:center;margin:20px 0 4px}
+  @media(max-width:420px){.schedule>div{grid-template-columns:92px 1fr}.schedule em{grid-column:2}}
 </style>
 </head>
 <body>
@@ -113,6 +119,25 @@
     <div id="eightHourProgress" class="cnt" style="margin-top:10px"><b>0 / 480 min</b><span>0%</span></div>
     <div class="bar"><i id="eightHourBar" style="width:0%"></i></div>
     <div id="divisionFocus" class="sub" style="margin-top:10px"></div>
+  </section>
+  <section class="card" id="dailySchedule">
+    <h2 style="margin-top:0">Daily timetable · 04:00–22:00</h2>
+    <div class="sub">8 hours focused work · 2.5 hours religious preaching · family time · webinar Monday–Friday.</div>
+    <div class="schedule">
+      <div><b>04:00–06:30</b><span>Religious preaching · preparation, study and delivery (2.5h)</span><em>Faith</em></div>
+      <div><b>06:30–08:30</b><span>Family time · breakfast and home responsibilities</span><em>Family</em></div>
+      <div><b>08:30–09:15</b><span>Personal preparation · prayer buffer · plan the day</span><em>Reset</em></div>
+      <div><b>09:15–11:15</b><span>Teaching, learning and education delivery</span><em>Work 2h</em></div>
+      <div><b>11:15–13:15</b><span>Techno Zone business development · client appointments</span><em>Work 2h</em></div>
+      <div><b>13:15–14:00</b><span>Dhuhr, lunch and reset</span><em>Break</em></div>
+      <div><b>14:00–16:00</b><span>Software development · GitHub · digital products</span><em>Work 2h</em></div>
+      <div><b>16:00–18:00</b><span>LinkedIn growth · newsletters · AI research and knowledge</span><em>Work 2h</em></div>
+      <div><b>18:00–19:30</b><span>Family time · prayer · walk and refresh</span><em>Family</em></div>
+      <div><b>19:30–20:30</b><span>Live webinar / class (Monday–Friday only)</span><em>Webinar</em></div>
+      <div><b>20:30–21:30</b><span>Family dinner · Isha and personal connection</span><em>Family</em></div>
+      <div><b>21:30–22:00</b><span>Wind down · tomorrow's Top 3 · sleep preparation</span><em>Close</em></div>
+    </div>
+    <div class="sub" style="margin-top:10px">Prayer times shift through the year: pause the timetable for local salah times. On Saturday and Sunday, use the webinar hour for family, recovery or weekly review.</div>
   </section>
   <section id="v-today">
     <h2>Top 3 for today</h2>
