@@ -1,7 +1,7 @@
 {
-  "name": "SAK Tasks",
-  "short_name": "Tasks",
-  "description": "To-do list with reminder notifications",
+  "name": "SAK Productivity Command OS",
+  "short_name": "SAK OS",
+  "description": "SAK Hashmi 8-hour daily productivity command system",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
