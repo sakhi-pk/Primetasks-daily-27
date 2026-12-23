@@ -47,3 +47,21 @@ Tasks and scores remain on the device. Export a JSON backup before major updates
 
 ## Deploy
 GitHub Pages serves the root folder. Commit the updated files, wait for deployment, then reopen the installed PWA online once to receive the new service-worker cache.
+
+
+## Daily life timetable (V3 schedule)
+- 04:00–06:30: Religious preaching, preparation, study and delivery (2.5 hours)
+- 06:30–08:30: Family time and breakfast
+- 08:30–09:15: Personal preparation and daily planning
+- 09:15–11:15: Teaching and education (2 hours)
+- 11:15–13:15: Techno Zone business development and client appointments (2 hours)
+- 13:15–14:00: Dhuhr, lunch and reset
+- 14:00–16:00: Software development and digital products (2 hours)
+- 16:00–18:00: LinkedIn growth, newsletters and AI research (2 hours)
+- 18:00–19:30: Family, prayer and refresh
+- 19:30–20:30: Webinar, Monday–Friday (1 hour)
+- 20:30–21:30: Family dinner and Isha
+- 21:30–22:00: Wind down and prepare tomorrow's Top 3
+- 22:00: Sleep
+
+The 8-hour work target is four 2-hour blocks. Prayer times vary seasonally and take priority; shift the surrounding blocks when needed. Saturday and Sunday webinar time becomes recovery, family or weekly review.
